@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import SelectedWriting from '@/components/SelectedWriting';
 import Projects from '@/components/Projects';
+import GithubActivity from '@/components/GithubActivity';
 import Skills from '@/components/Skills';
 import Journey from '@/components/Journey';
 import Contact from '@/components/Contact';
@@ -17,6 +18,7 @@ const Index = () => {
       <About />
       <SelectedWriting />
       <Projects />
+      <GithubActivity />
       <Skills />
       <Journey />
       <Contact />
