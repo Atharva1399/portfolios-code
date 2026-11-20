@@ -1,5 +1,7 @@
+import { useRef, useState, type PointerEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import photo from '@/assets/atharva.jpg';
+import original from '@/assets/atharva-original.jpg';
+import bayer from '@/assets/atharva-bayer.png';
 import { useParallax } from '@/hooks/use-parallax';
 import { profile } from '@/data/portfolio';
 
@@ -12,57 +14,94 @@ const facts: [string, string][] = [
   ['Community', 'Co-founded WeConn; Mirage AR/VR Club; AWS Cloud Club'],
 ];
 
-/** Lanyard ID badge, pinned to the grid paper. */
-const Badge = () => {
+/**
+ * Taped print of the original photo. Hovering compiles it to its 1-bit Bayer
+ * version: the dithered layer opens as a circle from wherever the cursor enters
+ * and closes toward wherever it leaves. Touch and keyboard toggle it instead.
+ */
+const Portrait = () => {
   const reduce = useReducedMotion();
   const [ref, y] = useParallax<HTMLDivElement>(40);
+  const [bin, setBin] = useState(false);
+  const [origin, setOrigin] = useState({ x: 50, y: 50 });
+  const lastPointer = useRef<string>('');
+
+  const aim = (e: PointerEvent<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setOrigin({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
+  };
+
   return (
-    <motion.div ref={ref} style={{ y }} className="relative mx-auto w-[260px] shrink-0 sm:w-[290px]">
+    <motion.div ref={ref} style={{ y }} className="relative mx-auto w-[280px] shrink-0 sm:w-[320px] md:mt-6">
+      {/* Tape holding the print to the grid paper */}
       <div
         aria-hidden
-        className="mx-auto h-24 w-7 bg-[repeating-linear-gradient(180deg,hsl(var(--blue))_0_10px,hsl(var(--blue-deep))_10px_20px)]"
+        className="absolute -top-3 left-1/2 z-10 h-7 w-28 -translate-x-1/2 rotate-[-3deg] bg-blue/85 shadow-[0_8px_18px_-10px_hsl(var(--ink)/0.5)]"
       />
-      <div aria-hidden className="mx-auto -mt-1 h-7 w-12 rounded-b-md rounded-t-sm border-4 border-ink/70 bg-paper" />
-      {/* Tug the badge: it springs back on its lanyard */}
-      <motion.div
-        drag={!reduce}
-        dragSnapToOrigin
-        dragElastic={0.35}
-        dragTransition={{ bounceStiffness: 260, bounceDamping: 9 }}
-        whileHover={reduce ? undefined : { rotate: 2 }}
-        whileDrag={{ cursor: 'grabbing', scale: 1.03 }}
-        initial={{ rotate: -4 }}
-        animate={{ rotate: -4 }}
-        transition={{ type: 'spring', stiffness: 160, damping: 10 }}
-        title="Drag me"
-        className="-mt-1 origin-top cursor-grab touch-none"
-      >
-        <div className="rounded-xl bg-blue p-3 text-white shadow-[0_18px_40px_-12px_hsl(var(--blue-deep)/0.55)]">
-          <div className="mx-auto mb-3 h-2.5 w-14 rounded-full bg-paper/90" />
-          <div className="overflow-hidden rounded-lg border-4 border-white bg-blue">
-            <img
-              src={photo}
-              alt=""
-              draggable={false}
-              loading="lazy"
-              className="aspect-[4/5] w-full object-cover object-[52%_22%] [transform:scale(1.9)] [transform-origin:52%_22%]"
-            />
-          </div>
-          <p className="mt-4 font-display text-2xl font-black uppercase leading-none [font-stretch:125%]">
-            Atharva
-            <br />
-            Gaikwad
-          </p>
-          <div className="mt-3 flex items-end justify-between gap-3">
-            <p className="type-label text-blue-soft">
-              GenAI Engineer
-              <br />
-              CSE · Class of 2027
-            </p>
-            <span className="type-label rounded-sm bg-white px-2 py-0.5 text-xs text-blue">PASS</span>
-          </div>
+      <div className="rotate-[-2.5deg] bg-white p-3 pb-4 shadow-[0_10px_24px_-14px_hsl(var(--ink)/0.45)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-[0.5deg]">
+        <button
+          type="button"
+          aria-pressed={bin}
+          aria-label="Show the 1-bit dithered version of the photo"
+          onPointerDown={(e) => (lastPointer.current = e.pointerType)}
+          onPointerEnter={(e) => {
+            if (e.pointerType !== 'mouse') return;
+            aim(e);
+            setBin(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType !== 'mouse') return;
+            aim(e);
+            setBin(false);
+          }}
+          onClick={() => {
+            // Mouse users already got it on hover; touch and keyboard toggle.
+            if (lastPointer.current !== 'mouse') setBin((b) => !b);
+            lastPointer.current = '';
+          }}
+          className="group relative block aspect-square w-full cursor-crosshair overflow-hidden bg-blue outline-none focus-visible:ring-4 focus-visible:ring-blue focus-visible:ring-offset-4"
+        >
+          <img
+            src={original}
+            alt="Atharva in a grey beanie and headphones and a red T-shirt, by a window at night"
+            draggable={false}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <img
+            src={bayer}
+            alt=""
+            aria-hidden
+            draggable={false}
+            loading="lazy"
+            style={
+              reduce
+                ? { opacity: bin ? 1 : 0 }
+                : { clipPath: `circle(${bin ? 150 : 0}% at ${origin.x}% ${origin.y}%)` }
+            }
+            className={`absolute inset-0 h-full w-full object-cover ${
+              reduce
+                ? 'transition-opacity duration-200'
+                : 'transition-[clip-path] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]'
+            }`}
+          />
+        </button>
+        <div className="type-label mt-3 flex items-baseline justify-between gap-3 text-xs">
+          <span className="text-ink" aria-live="polite">
+            {bin ? 'atharva.bin' : 'atharva.jpg'}
+          </span>
+          <span className="text-ink-soft">
+            {bin ? (
+              '1-bit · bayer 4×4'
+            ) : (
+              <>
+                <span className="[@media(hover:none)]:hidden">hover to compile</span>
+                <span className="hidden [@media(hover:none)]:inline">tap to compile</span>
+              </>
+            )}
+          </span>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 };
@@ -70,7 +109,7 @@ const Badge = () => {
 const About = () => (
   <section id="about" className="grid-paper py-20 md:py-28">
     <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-14 px-4 sm:px-6 md:flex-row md:items-start md:gap-16 lg:px-10">
-      <Badge />
+      <Portrait />
 
       <div className="w-full flex-1 md:pt-20">
         <h2 className="display text-[clamp(2.5rem,7vw,5.5rem)] text-blue">About me</h2>

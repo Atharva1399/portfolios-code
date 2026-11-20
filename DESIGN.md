@@ -147,11 +147,11 @@ components:
 
 ## Overview
 
-> **Palette change (Nov 2026, Atharva's request):** the full-bleed blue grounds were too bright. White and grid paper are now the main colour on every section, and binder blue is the accent: the active nav and binder tab, buttons, headings, keylines, metric values, the open skill spine, and two objects (the hero photo panel and the ID badge). Where this file still describes a section as sitting on full-bleed blue, read it as white with blue keylines; the paragraphs below record the original binder world and its components.
+> **Palette change (Nov 2026, Atharva's request):** the full-bleed blue grounds were too bright. White and grid paper are now the main colour on every section, and binder blue is the accent: the active nav and binder tab, buttons, headings, keylines, metric values, the open skill spine, and two objects (the hero photo panel and the portrait tape). Where this file still describes a section as sitting on full-bleed blue, read it as white with blue keylines; the paragraphs below record the original binder world and its components.
 
 **Creative North Star: "The Blue Binder"**
 
-The site is a physical project binder rendered flat. Committed binder blue owns the loud moments (the hero, the open binder sheet, the stack shelf, the close), and pale grid paper with faint blue rules lies between them like the pages the binder holds. Everything that organises content is a stationery object: folder tabs for navigation and project switching, an ID badge on a lanyard, die-cut stickers for awards, clips on a clothesline for side builds, binder spines on a shelf for skill groups, and printed tape strips that cross section seams.
+The site is a physical project binder rendered flat. Committed binder blue owns the loud moments (the hero, the open binder sheet, the stack shelf, the close), and pale grid paper with faint blue rules lies between them like the pages the binder holds. Everything that organises content is a stationery object: folder tabs for navigation and project switching, a taped portrait print, die-cut stickers for awards, clips on a clothesline for side builds, binder spines on a shelf for skill groups, and printed tape strips that cross section seams.
 
 The palette is one hue at full commitment, fused from two references the user pinned: a blue folder, badge, tape, spine and clothesline system, and a sticker-cutout, grid-paper, tab-divider system. Blue sits against white, never against another accent. The portrait is a keyed cutout laid over the name like collage, its ground matching the blue exactly so the photo and the field read as one sheet. Type is loud and stamped: Archivo stretched to its widest and heaviest cut for display, plain Archivo for reading, Courier Prime typewriter for every label, as if typed onto an index card.
 
@@ -161,8 +161,8 @@ The world is tactile and committed but strictly flat graphic. It rejects glass, 
 - Two grounds only: full-bleed binder blue and grid paper, alternating section by section.
 - White on blue and blue on white; outlines invert with the ground (white sticker edges on blue, blue keylines on paper).
 - Expanded black uppercase display, Courier Prime typewriter labels.
-- Stationery objects carry structure: folder tabs, spines, stickers, clips, tape, badge.
-- Slight hand-placed rotation (1.5 to 6 degrees) on stickers, prints, tapes and the badge; content sheets stay square.
+- Stationery objects carry structure: folder tabs, spines, stickers, clips, tape, the portrait print.
+- Slight hand-placed rotation (1.5 to 6 degrees) on stickers, prints, tapes and the portrait print; content sheets stay square.
 
 ## Colors
 
@@ -185,7 +185,7 @@ One committed blue with its deep and washed shades, white, cool paper, and navy 
 ### Named Rules
 **The One Blue Rule.** Binder blue is the only chromatic hue. Depth comes from blue-deep and blue-wash, never from a second accent. The only exceptions are functional: alert red for errors and amber for Warning admonitions.
 
-**The White Ground Rule.** Every section sits on white or grid paper (#FAFBFC with 5% blue rules). Blue never fills a section; it marks what matters: the active tab, the primary action, headings, keylines and numbers. Blue fills are limited to small objects (buttons, the active tab, the photo panel, the ID badge).
+**The White Ground Rule.** Every section sits on white or grid paper (#FAFBFC with 5% blue rules). Blue never fills a section; it marks what matters: the active tab, the primary action, headings, keylines and numbers. Blue fills are limited to small objects (buttons, the active tab, the photo panel, the portrait tape).
 
 ## Typography
 
@@ -228,13 +228,13 @@ Seams are crossed, not ruled: two counter-rotated tape strips overlap the hero's
 
 ## Elevation & Depth
 
-Depth is physical and sparse: objects sitting on the page (stickers, prints, the badge, the cutout, tapes, the form sheet) cast soft, low, ink- or blue-tinted shadows with negative spread, as if lying a few millimetres above paper. Content surfaces (the binder sheet, tables, cards, buttons) are flat. Sticker edges are drawn with a solid spread ring, not a blur.
+Depth is physical and sparse: objects sitting on the page (stickers, prints, the portrait print, the cutout, tapes, the form sheet) cast soft, low, ink- or blue-tinted shadows with negative spread, as if lying a few millimetres above paper. Content surfaces (the binder sheet, tables, cards, buttons) are flat. Sticker edges are drawn with a solid spread ring, not a blur.
 
 ### Shadow Vocabulary
 - **Sticker edge** (`0 0 0 5px #fff, 0 14px 28px -14px hsl(var(--ink) / 0.5)`): award stickers; white die-cut margin around a blue keyline.
 - **Form sheet edge** (`0 0 0 6px hsl(var(--blue-deep)), 0 24px 50px -20px rgba(0,0,0,0.5)`): the contact form lying on the blue close.
 - **Print drop** (`0 10px 24px -14px hsl(var(--ink) / 0.45)`): clothesline prints.
-- **Badge drop** (`0 18px 40px -12px hsl(var(--blue-deep) / 0.55)`): the lanyard ID badge.
+- **Badge drop** (`0 18px 40px -12px hsl(var(--blue-deep) / 0.55)`): retired with the ID badge (Nov 2026); the portrait print uses the print drop.
 - **Tape lift** (`0 8px 18px -10px hsl(var(--ink) / 0.5)`): the front tape strip.
 - **Cutout drop** (`drop-shadow(0 24px 40px rgba(0,20,90,0.35))`): the hero portrait cutout.
 - **Clip lip** (`0 2px 0 hsl(var(--blue-deep))`): the printed underside of a clothesline clip.
@@ -301,8 +301,11 @@ Navy ink panel with a hairline header showing the language and a Copy button (Co
 ### Placeholder Slot
 Copy that Atharva still has to write renders as a dashed blue-wash `<mark>` in Courier Prime, starting with `[WRITE: …]` or `[ADD: …]`, so an unfilled slot can't pass for finished text. `npm run build` lists how many remain per file.
 
-### ID Badge
-A blue-and-blue-deep striped lanyard, a paper clip slot, then a blue card with a 4px white photo window, expanded name and typewriter role, hung at -4 degrees, swinging to 2 degrees on hover. It can be dragged and springs back on its lanyard, and it drifts against the scroll as a parallax layer.
+### Compiled Portrait (replaced the ID Badge, Nov 2026)
+The About section's loose object is a taped print: Atharva's original, uncropped photo (`src/assets/atharva-original.jpg`) on a white print border at -2.5 degrees, held by a blue tape strip, with a Courier caption (`atharva.jpg` · "hover to compile"). On hover the photo compiles to its 1-bit binder-blue Bayer dither (`src/assets/atharva-bayer.png`): the dithered layer opens as a clip-path circle from where the cursor enters (700ms, cubic-bezier(0.16, 1, 0.3, 1)) and closes toward where it leaves, and the caption flips to `atharva.bin` · "1-bit · bayer 4×4". Touch and keyboard toggle it (a real button with aria-pressed); reduced motion swaps the wipe for a 200ms crossfade. It drifts against the scroll as a parallax layer.
+
+### Favicon
+The halftone-blue head crop of the same photo (`public/favicon.ico` with 16/32/48, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png`).
 
 ## Do's and Don'ts
 
@@ -311,10 +314,10 @@ A blue-and-blue-deep striped lanyard, a paper clip slot, then a blue card with a
 - **Do** keep binder blue exactly matched to the photo ground (#0052FE).
 - **Do** use Archivo at width 125, weight 900, uppercase, 0.88 line height for every display heading.
 - **Do** set every label, tab, chip, date and meta line in Courier Prime, sentence case.
-- **Do** carry structure with stationery objects: folder tabs, spines, stickers, clips, tapes, the badge.
+- **Do** carry structure with stationery objects: folder tabs, spines, stickers, clips, tapes, the portrait print.
 - **Do** ease motion with cubic-bezier(0.16, 1, 0.3, 1) and honour prefers-reduced-motion (parallax and drag switch off).
 - **Do** keep writing, docs and case-study pages calm: no parallax or drag, only hover and focus responses, and text held to 68ch.
-- **Do** give every element a response: hover, press, drag or focus. Parallax is layered by depth: section headings drift sideways, loose objects (badge, stickers, hero photo and tag) drift vertically, and the hero photo leans toward the cursor.
+- **Do** give every element a response: hover, press, drag or focus. Parallax is layered by depth: section headings drift sideways, loose objects (portrait print, stickers, hero photo and tag) drift vertically, and the hero photo leans toward the cursor.
 
 ### Don't:
 - **Don't** fill whole sections with binder blue; it reads as too bright. Keep blue fills to small objects.
