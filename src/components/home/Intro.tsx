@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail, PenLine } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, Github, Linkedin, Mail, PenLine } from 'lucide-react';
 import Portrait from '@/components/home/Portrait';
 import { profile } from '@/data/portfolio';
 import { cn } from '@/lib/utils';
@@ -9,6 +10,35 @@ const links = [
   { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin },
   { label: 'Medium', href: profile.medium, icon: PenLine },
 ].filter((l) => l.href);
+
+/** Copies the email address and confirms it in place for a moment. */
+const CopyEmail = () => {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard blocked: the Email link still works */
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className={cn(
+        'inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm font-medium transition-colors duration-200 active:translate-y-px',
+        copied
+          ? 'border-blue bg-blue-soft text-blue-deep'
+          : 'border-border bg-white text-ink hover:border-blue hover:text-blue',
+      )}
+    >
+      {copied ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+    </button>
+  );
+};
 
 /** The top of the homepage: who Atharva is, the taped portrait, and where to get in touch. */
 const Intro = () => (
@@ -36,7 +66,7 @@ const Intro = () => (
 
         <ul className="mt-7 flex flex-wrap gap-2">
           {links.map(({ label, href, icon: Icon }, i) => (
-            <li key={label}>
+            <li key={label} className={i === 0 ? 'order-none' : 'order-2'}>
               <a
                 href={href}
                 target={href.startsWith('mailto') ? undefined : '_blank'}
@@ -53,6 +83,9 @@ const Intro = () => (
               </a>
             </li>
           ))}
+          <li className="order-1">
+            <CopyEmail />
+          </li>
         </ul>
       </div>
 

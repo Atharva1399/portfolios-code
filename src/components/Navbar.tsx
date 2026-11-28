@@ -19,7 +19,6 @@ const SECTIONS = [
   'about',
   'writing',
   'projects',
-  'github',
   'experience',
   'research',
   'stack',

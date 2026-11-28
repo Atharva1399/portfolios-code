@@ -88,7 +88,8 @@ export const research = {
   title: 'Consent-Bound Voice Cloning with Revocable Signed Provenance for Indian-Language Telephony Agents',
   venue: 'IEEE format · co-authored',
   topic: 'Auralis voice-consent safeguard',
-  abstract: '[WRITE: abstract, 150–250 words]',
+  abstract:
+    'Voice-cloning systems for Indian-language telephony agents make it easy to speak in someone else’s voice and hard to prove that the person ever agreed to it. We present a consent-bound cloning pipeline in which a voice can only be cloned after its owner records a spoken consent statement that is checked by speaker verification, and every clone carries signed provenance that ties generated audio back to that consent and can be revoked at any time, deleting the voice. We implement the design in Auralis, an open-source, local-first voice studio covering 22 Indian languages, and evaluate the consent check over 2,080 speaker-verification trials on synthetic voices (130 genuine and 1,950 impostor attempts), where it reaches an equal error rate of 0.08%. A spoofing test tells a more cautious story: five of six cloned-voice clips were accepted as the genuine speaker. We conclude that speaker verification alone cannot serve as proof of consent once high-quality cloning is available, and argue that signed, revocable provenance has to sit alongside it.',
   facts: [
     { value: '2,080', label: 'speaker-verification trials (synthetic voices)' },
     { value: '0.08%', label: 'equal error rate (EER)' },

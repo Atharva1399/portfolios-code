@@ -1,9 +1,10 @@
 import { caseStudies, certifications, certificationsUrl, journey, skills, wins } from '@/data/portfolio';
 import { latestArticles, research } from '@/data/writing';
-import { docs } from '@/lib/docs';
 import { Copy, isPlaceholder } from '@/lib/placeholder';
 import { formatDate } from '@/lib/dates';
-import { Row, Section } from '@/components/home/Section';
+import { LogoTile, Row, Section } from '@/components/home/Section';
+import { logos } from '@/assets/logos';
+import { BadgeCheck } from 'lucide-react';
 
 export const Experience = () => (
   <Section id="experience" label="experience">
@@ -11,6 +12,7 @@ export const Experience = () => (
       {journey.map((j) => (
         <Row
           key={j.title + j.org}
+          icon={<LogoTile src={j.logo ? logos[j.logo] : undefined} name={j.org} />}
           main={
             <>
               {j.org} <span className="font-normal text-ink-soft">· {j.title}</span>
@@ -83,7 +85,7 @@ export const Writing = () => (
 );
 
 export const ResearchAndDocs = () => (
-  <Section id="research" label="research & docs" more={{ to: '/writing#docs', label: 'Docs' }}>
+  <Section id="research" label="research" more={{ to: '/writing#research', label: 'Abstract' }}>
     <ul>
       <Row
         href="/writing#research"
@@ -93,9 +95,6 @@ export const ResearchAndDocs = () => (
           .map((f) => `${f.value} ${f.label}`)
           .join(', ')}`}
       />
-      {docs.map((d) => (
-        <Row key={d.slug} href={`/docs/${d.slug}`} main={d.title} meta={`${d.type} topic`} />
-      ))}
     </ul>
   </Section>
 );
@@ -129,8 +128,19 @@ export const Certifications = () => (
       {certifications.map((c) => (
         <Row
           key={c.name}
+          icon={<LogoTile src={logos[c.logo]} name={c.issuer} />}
           main={c.name}
-          sub={c.credentialId ? `${c.issuer} · Credential ID ${c.credentialId}` : c.issuer}
+          sub={
+            <>
+              {c.issuer}
+              {c.credentialId && (
+                <span className="ml-2 inline-flex items-center gap-1 rounded-sm border border-blue/30 bg-blue-soft/60 px-1.5 py-px align-middle font-type text-[0.7rem] text-blue-deep">
+                  <BadgeCheck size={12} aria-hidden />
+                  ID {c.credentialId}
+                </span>
+              )}
+            </>
+          }
           meta={c.issued}
         />
       ))}

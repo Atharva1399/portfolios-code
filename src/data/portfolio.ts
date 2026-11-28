@@ -97,11 +97,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '5 of 6', label: 'cloned-voice clips accepted: the safeguard can be bypassed' },
       { value: '4', label: 'merged commits' },
     ],
-    links: [
-      { label: 'Docs: run on Windows with an NVIDIA GPU', href: '/docs/run-auralis-windows-nvidia' },
-      { label: 'Release notes', href: '/docs/auralis-release-notes' },
-      { label: 'Research paper', href: '/writing#research' },
-    ],
+    links: [{ label: 'Research paper', href: '/writing#research' }],
   },
   {
     id: 'hybrid-search',
@@ -245,6 +241,8 @@ export type JourneyEntry = {
   points: string[];
   /** DevRel roles: the writing this role produced. */
   writing?: string;
+  /** Key into src/assets/logos. */
+  logo?: string;
 };
 
 // Roles and bullets follow Atharva's resume (Nov 2026).
@@ -253,6 +251,7 @@ export const journey: JourneyEntry[] = [
     when: 'Oct 2026 – Present',
     title: 'AI Agent Intern',
     org: 'Quensulting AI',
+    logo: 'quensulting',
     points: [
       'Building LLM agents and retrieval pipelines for production AI features, from query understanding to ranking.',
       'Evaluating agent and search quality with LLM-as-judge evals and latency benchmarks before rollout.',
@@ -262,6 +261,7 @@ export const journey: JourneyEntry[] = [
     when: 'May – Jun 2025',
     title: 'GenAI Intern',
     org: 'Tata Communications',
+    logo: 'tata',
     points: [
       'Built LLM-based intent classification for free-text data, mapping incoming text to predefined intent categories to replace manual tagging.',
       'Automated end-to-end processing and categorization workflows for large-scale text data, removing manual triage steps.',
@@ -272,6 +272,7 @@ export const journey: JourneyEntry[] = [
     when: 'Mar – Nov 2025',
     title: 'Co-founder & DevRel',
     org: 'WeConn',
+    logo: 'weconn',
     points: [
       'Co-founded a developer community and ran hands-on workshops on GenAI and Web3, connecting students with industry practitioners.',
     ],
@@ -280,6 +281,7 @@ export const journey: JourneyEntry[] = [
     when: '2023 – 2027',
     title: 'B.Tech, Computer Science',
     org: 'MIT ADT University · CGPA 8.13',
+    logo: 'mitadt',
     points: ['Data structures & algorithms, DBMS, operating systems, computer networks and machine learning.'],
   },
 ];
@@ -289,7 +291,7 @@ export const wins = [
   { event: 'Smart India Hackathon', result: 'Led teams to Round 2, twice' },
 ];
 
-export type Certification = { name: string; issuer: string; issued: string; credentialId?: string };
+export type Certification = { name: string; issuer: string; issued: string; credentialId?: string; logo: string };
 
 // From LinkedIn > Licenses & certifications (28 Nov 2026), newest first.
 export const certificationsUrl = 'https://www.linkedin.com/in/atharva-gaikwad-72ba25295/details/certifications/';
@@ -300,26 +302,46 @@ export const certifications: Certification[] = [
     issuer: 'IBM',
     issued: 'Sep 2026',
     credentialId: 'BAX3W756810B',
+    logo: 'ibm',
   },
   {
     name: 'Data Visualization with R',
     issuer: 'Cognitive Class',
     issued: 'May 2026',
     credentialId: '1632c301dc514f4dad66ab2350eebf62',
+    logo: 'cognitiveclass',
   },
-  { name: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', issued: 'Apr 2026' },
-  { name: 'AWS Academy Graduate: Cloud Foundations', issuer: 'Amazon Web Services (AWS)', issued: 'Apr 2026' },
+  { name: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', issued: 'Apr 2026', logo: 'cisco' },
+  {
+    name: 'AWS Academy Graduate: Cloud Foundations',
+    issuer: 'Amazon Web Services (AWS)',
+    issued: 'Apr 2026',
+    logo: 'aws',
+  },
   {
     name: 'Introduction Course to Autoencoders, VAEs, and GANs',
     issuer: 'Simplilearn',
     issued: 'Apr 2026',
     credentialId: 'FL6CDESU6L59',
+    logo: 'simplilearn',
   },
-  { name: 'Data Modeling in Power BI', issuer: 'Microsoft', issued: 'Apr 2026', credentialId: 'BHNZ3ESRBGFR' },
-  { name: 'Introduction to Tableau', issuer: 'Tableau', issued: 'Oct 2025', credentialId: 'WSPLAV2V0G5Q' },
-  { name: 'Operating Systems Basics', issuer: 'Cisco Networking Academy', issued: 'Feb 2025' },
-  { name: 'Networking Basics', issuer: 'Cisco Networking Academy', issued: 'Feb 2025' },
-  { name: 'Programming in Python', issuer: 'Meta', issued: 'Feb 2025', credentialId: 'JVRTCFDGY8I6' },
+  {
+    name: 'Data Modeling in Power BI',
+    issuer: 'Microsoft',
+    issued: 'Apr 2026',
+    credentialId: 'BHNZ3ESRBGFR',
+    logo: 'microsoft',
+  },
+  {
+    name: 'Introduction to Tableau',
+    issuer: 'Tableau',
+    issued: 'Oct 2025',
+    credentialId: 'WSPLAV2V0G5Q',
+    logo: 'tableau',
+  },
+  { name: 'Operating Systems Basics', issuer: 'Cisco Networking Academy', issued: 'Feb 2025', logo: 'cisco' },
+  { name: 'Networking Basics', issuer: 'Cisco Networking Academy', issued: 'Feb 2025', logo: 'cisco' },
+  { name: 'Programming in Python', issuer: 'Meta', issued: 'Feb 2025', credentialId: 'JVRTCFDGY8I6', logo: 'meta' },
 ];
 
 export const clubs = ['Mirage AR/VR Club, technical team', 'AWS Cloud Club, member'];

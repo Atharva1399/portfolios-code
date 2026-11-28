@@ -1,6 +1,5 @@
 import SiteLayout from '@/components/layout/SiteLayout';
 import Intro from '@/components/home/Intro';
-import GithubActivity from '@/components/GithubActivity';
 import {
   Certifications,
   Experience,
@@ -22,7 +21,6 @@ const Index = () => {
         <Intro />
         <Writing />
         <Projects />
-        <GithubActivity />
         <Experience />
         <ResearchAndDocs />
         <Stack />

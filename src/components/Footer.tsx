@@ -9,9 +9,6 @@ const Footer = () => (
         <Link to="/writing" className="hover:text-blue hover:underline hover:underline-offset-4">
           Writing
         </Link>
-        <Link to="/docs" className="hover:text-blue hover:underline hover:underline-offset-4">
-          Docs
-        </Link>
         <Link to="/projects" className="hover:text-blue hover:underline hover:underline-offset-4">
           Projects
         </Link>

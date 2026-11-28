@@ -5,8 +5,7 @@ import { formatDate } from '@/lib/dates';
 import { articles, research } from '@/data/writing';
 import { profile } from '@/data/portfolio';
 import { pageMeta } from '@/data/seo';
-import { docs } from '@/lib/docs';
-import { Copy, Slot } from '@/lib/placeholder';
+import { Copy } from '@/lib/placeholder';
 import { useSeo } from '@/hooks/use-seo';
 
 const Writing = () => {
@@ -19,9 +18,6 @@ const Writing = () => {
           <h1 className="font-display text-[2.1rem] font-black uppercase leading-[0.95] text-ink [font-stretch:125%] sm:text-[2.5rem]">
             Writing
           </h1>
-          <p className="mt-5 max-w-[58ch] leading-relaxed text-ink">
-            <Copy value="[WRITE: one or two sentences on what you write about and who it's for]" />
-          </p>
         </header>
 
         <Section id="articles" label="articles" more={{ to: profile.medium, label: 'Medium' }}>
@@ -31,7 +27,6 @@ const Writing = () => {
                 key={a.id}
                 href={a.url || undefined}
                 main={<Copy value={a.title} />}
-                sub={<Copy value={a.summary} />}
                 meta={
                   <>
                     {formatDate(a.date) ?? <Copy value={a.date} />}
@@ -66,8 +61,8 @@ const Writing = () => {
             <p className="mt-1.5 max-w-[68ch] leading-relaxed text-ink">
               <Copy value={research.abstract} />
             </p>
-            <p className="mt-5">
-              {research.pdfUrl ? (
+            {research.pdfUrl && (
+              <p className="mt-5">
                 <a
                   href={research.pdfUrl}
                   target="_blank"
@@ -77,29 +72,9 @@ const Writing = () => {
                   <FileText size={15} aria-hidden />
                   Read the paper (PDF)
                 </a>
-              ) : (
-                <Slot>[ADD: PDF or preprint link in research.pdfUrl, if shareable]</Slot>
-              )}
-            </p>
+              </p>
+            )}
           </article>
-        </Section>
-
-        <Section id="docs" label="documentation samples">
-          <p className="mb-3 max-w-[58ch] text-sm leading-relaxed text-ink-soft">
-            Topic-based docs written in Markdown and published from Git: each page is a file in the repository's{' '}
-            <code className="rounded-sm bg-blue-soft px-1 font-type text-ink">/docs</code> folder.
-          </p>
-          <ul>
-            {docs.map((d) => (
-              <Row
-                key={d.slug}
-                href={`/docs/${d.slug}`}
-                main={d.title}
-                sub={<Copy value={d.description} />}
-                meta={`${d.type} topic`}
-              />
-            ))}
-          </ul>
         </Section>
       </div>
     </SiteLayout>
