@@ -46,9 +46,11 @@ A personal portfolio for Atharva Gaikwad. It exists to establish credibility wit
 
 - Source of truth: Atharva's resume (Oct 2026), which supersedes the older site timeline.
 - Education: B.Tech CSE, MIT ADT University, Pune (Aug 2023 – Jul 2027), CGPA 8.13.
-- Experience: GenAI Intern, Tata Communications (May – Jun 2025); Co-founder & DevRel, WeConn (Mar – Nov 2025); DevRel, ActualOne, a Web3 events company (dates to be supplied).
+- Experience (site follows the resume, Nov 2026): AI Agent Intern, Quensulting AI (Oct 2026 – present); GenAI Intern, Tata Communications (May – Jun 2025); Co-founder & DevRel, WeConn (Mar – Nov 2025). ActualOne is not listed (not on the resume).
+- Resume: `public/Atharva_Gaikwad_Resume.pdf`, previewed in-site at `/resume` with pdf.js (some browsers download PDFs instead of showing them).
+- Research paper title: "Consent-Bound Voice Cloning with Revocable Signed Provenance for Indian-Language Telephony Agents".
 - Case-study facts (sourced 28 Nov 2026 from the repos and Atharva's own project sessions; keep the conditions with the numbers):
-  - Hybrid search (built at work for Atharva's manager; client not named on the site; repo private, no public link): median latency 5.4 s → 2.9 s (−46%) and wrong top-10 results 23 → 18, on 40 live queries graded by an AI judge **with the LLM relevance check on**; 95% vs 78% relevant against Solr (7 categories, check on); 36/36 filters read correctly. The check was off from 28 Oct to 19 Nov.
+  - Hybrid search: presented as a retrieval pipeline only. Never name who it was built for, the search it replaced, the deployment, or any internal comparison; keep it free of sensitive data (Atharva, 28 Nov). Public metrics: median latency 5.4 s → 2.9 s (−46%); 36/36 query filters read correctly.
   - Auralis (team project, upstream github.com/ayushcody/auralis, private as of 28 Nov; add its GitHub link only once the repo is public): 22 Indian languages; time to first audio p50 2.06 s, 93% under 3 s (RTX 3050 Ti); consent-check EER 0.08% on 2,080 **synthetic-voice** trials; 5 of 6 cloned clips accepted; 4 merged commits (5 more unmerged); IEEE paper co-authored, not yet published.
   - Vakya (Gnani Great Indian AI Internship Challenge, upstream ayushcody/vakya): no My role block and no mention of the interview-round selection (Atharva's call, 28 Nov). Problem and What I built follow the README. Metrics from the README: 96% fields heard at 0 dB, 100% to 5 dB (synthetic calls); 0.8 s median recognition; Caller Theatre 9/9 scenarios, 41/41 fields; 3,152 + 632 tests. Demo film 59 s, no public URL yet.
   - Email-to-Report and AI Support Desk: no metrics exist; do not invent any.
@@ -56,7 +58,7 @@ A personal portfolio for Atharva Gaikwad. It exists to establish credibility wit
 - Research: an IEEE-format paper on the Auralis voice-consent safeguard: 2,080 speaker-verification trials, 0.08% EER, and cloned voices could bypass it.
 - AI projects: AI Support Desk (multi-agent RAG), Email Analyzer & Report Generator, Brain Tumor Detection with YOLOv8 (github.com/Atharva1399/brain-tumor-detector), DaClean (github.com/Atharva1399/DaClean), AutoViron (github.com/Atharva1399/autoviron), AI agent-based learning environment.
 - Web3 projects: EkMat (ZK-SNARK voting), Fundora (github.com/FundoraInvoice/Fundora-Invoices), VestaFi, Ayurvedic Herb Traceability (Polygon + IPFS).
-- Achievements: Top 50 grand finalist, VOIS 2026 Innovation Hackathon; led teams to Smart India Hackathon Round 2 twice. Certifications from Meta, Reliance, Microsoft and Cisco. Clubs: Mirage AR/VR, AWS Cloud Club.
+- Achievements: Top 50 grand finalist, VOIS 2026 Innovation Hackathon; led teams to Smart India Hackathon Round 2 twice. Certifications: the 10 on LinkedIn (IBM, Cognitive Class, Cisco ×3, AWS Academy, Simplilearn, Microsoft, Tableau, Meta), listed in `src/data/portfolio.ts`; LinkedIn is the source of truth (Nov 2026). Clubs: Mirage AR/VR, AWS Cloud Club.
 - Photo: `src/assets/atharva.jpg` (supplied by Atharva) and its keyed cutout `src/assets/atharva-cutout.png`.
 - Links: GitHub github.com/Atharva1399, LinkedIn linkedin.com/in/atharva-gaikwad-72ba25295, email atharvaagaikwad04@gmail.com.
 - **Absent:** testimonials, metrics, star counts, press, project screenshots. Do not fabricate any.

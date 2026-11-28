@@ -1,7 +1,15 @@
 import SiteLayout from '@/components/layout/SiteLayout';
 import Intro from '@/components/home/Intro';
 import GithubActivity from '@/components/GithubActivity';
-import { Experience, Projects, Recognition, ResearchAndDocs, Stack, Writing } from '@/components/home/Sections';
+import {
+  Certifications,
+  Experience,
+  Projects,
+  Recognition,
+  ResearchAndDocs,
+  Stack,
+  Writing,
+} from '@/components/home/Sections';
 import Contact from '@/components/Contact';
 import { pageMeta } from '@/data/seo';
 import { useSeo } from '@/hooks/use-seo';
@@ -19,6 +27,7 @@ const Index = () => {
         <ResearchAndDocs />
         <Stack />
         <Recognition />
+        <Certifications />
         <Contact />
       </div>
     </SiteLayout>

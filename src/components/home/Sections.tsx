@@ -1,4 +1,4 @@
-import { caseStudies, certifications, journey, skills, wins } from '@/data/portfolio';
+import { caseStudies, certifications, certificationsUrl, journey, skills, wins } from '@/data/portfolio';
 import { latestArticles, research } from '@/data/writing';
 import { docs } from '@/lib/docs';
 import { Copy, isPlaceholder } from '@/lib/placeholder';
@@ -17,14 +17,15 @@ export const Experience = () => (
             </>
           }
           sub={
-            j.writing ? (
-              <>
-                <span className="font-type text-xs text-blue">Writing I did: </span>
-                <Copy value={j.writing} />
-              </>
-            ) : undefined
+            <span className="mt-1 block space-y-1">
+              {j.points.map((p) => (
+                <span key={p} className="block max-w-[60ch]">
+                  {p}
+                </span>
+              ))}
+            </span>
           }
-          meta={<Copy value={j.when} />}
+          meta={j.when}
         />
       ))}
     </ul>
@@ -118,10 +119,21 @@ export const Recognition = () => (
       {wins.map((w) => (
         <Row key={w.event} main={w.event} sub={w.result} />
       ))}
-      {certifications.map((c) => {
-        const [name, issuer] = c.split(' · ');
-        return <Row key={c} main={name} meta={issuer} />;
-      })}
+    </ul>
+  </Section>
+);
+
+export const Certifications = () => (
+  <Section id="certifications" label="certifications" more={{ to: certificationsUrl, label: 'On LinkedIn' }}>
+    <ul>
+      {certifications.map((c) => (
+        <Row
+          key={c.name}
+          main={c.name}
+          sub={c.credentialId ? `${c.issuer} · Credential ID ${c.credentialId}` : c.issuer}
+          meta={c.issued}
+        />
+      ))}
     </ul>
   </Section>
 );

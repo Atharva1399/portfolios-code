@@ -57,10 +57,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '0.401', label: 'palette-ranker MRR vs 0.170 before, 932 test rooms' },
     ],
     flow: ['Room photo', 'Segment', 'Measure (CIELAB)', 'Harmonise', 'Rank', 'Snap to paint', 'Preview'],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/Atharva1399/Roomtone' },
-      { label: 'Demo', href: '' },
-    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/Atharva1399/Roomtone' }],
   },
   {
     id: 'vakya',
@@ -80,10 +77,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '41 / 41', label: 'booking fields right across 9 scripted Caller Theatre scenarios' },
       { value: '3,784', label: 'automated tests passing (3,152 backend, 632 frontend)' },
     ],
-    links: [
-      { label: 'GitHub', href: '' },
-      { label: 'Demo film', href: '' },
-    ],
+    links: [],
   },
   {
     id: 'auralis',
@@ -91,7 +85,8 @@ export const caseStudies: CaseStudy[] = [
     title: 'Auralis',
     kind: 'Open-source voice AI studio · voice cloning with spoken consent · team project',
     stack: ['FastAPI', 'Next.js', 'PyTorch · CUDA', 'Qwen3-TTS', 'Kokoro', 'Whisper', 'BGE-M3', 'Ollama · Llama 3.2'],
-    problem: '[WRITE: the problem Auralis solves, and for whom]',
+    problem:
+      'Good voice AI is mostly cloud-only and English-first, and voice cloning is easy to misuse. Auralis set out to give creators and developers an open studio that runs on their own GPU, speaks 22 Indian languages, clones a voice only with the speaker’s spoken consent, and powers voice agents that answer from their own documents.',
     built:
       'An open-source voice studio: voice cloning with spoken consent, checked by speaker verification, and voice agents that answer from your documents, across 22 Indian languages.',
     role: 'Fixed a CUDA crash where float16 turned sampling probabilities into NaN (switched to bfloat16), fixed Windows warm-up, the webpack setup and voice-picker names: 4 merged commits. Co-authored the IEEE-format paper on the consent safeguard.',
@@ -112,17 +107,16 @@ export const caseStudies: CaseStudy[] = [
     id: 'hybrid-search',
     tab: 'Hybrid Search',
     title: 'LLM-Assisted Hybrid Search',
-    kind: 'Retrieval · tender search for a consulting client, built at work',
-    stack: ['BM25', 'Qwen3 embeddings', 'Qdrant', 'Voyage rerank-3', 'OpenRouter', 'Railway'],
+    kind: 'Retrieval pipeline · hybrid search with LLM checks',
+    stack: ['BM25', 'Dense embeddings', 'Vector database', 'Cross-encoder reranking', 'LLM query parsing'],
     problem:
-      'The client searched tenders with keyword search (Solr). In our side-by-side test only 78% of its results were relevant, and exact keyword matching misses tenders described in different words. The new search had to be more relevant and faster, on an AI budget of about $10–15 a month.',
+      'Keyword search alone misses documents described in different words, and pure semantic search ignores hard constraints like dates and categories. The goal was one pipeline that respects both.',
     built:
-      'Filter-first hybrid search. An LLM reads each query into structured filters and applies them first; BM25 keyword search and dense retrieval (Qwen3 embeddings in Qdrant) then find candidates, Voyage rerank-3 orders them, and a cheap LLM yes/no check removes results that don’t answer the query. It runs on Railway with a dashboard, and was evaluated on live production queries graded by an AI judge.',
-    role: 'Built, deployed and evaluated it at work for my manager.',
+      'A filter-first hybrid retrieval pipeline. An LLM turns each query into structured filters; BM25 and dense vector retrieval find candidates inside those filters; a reranker orders them; and a lightweight LLM relevance check drops results that don’t answer the query.',
+    role: 'Designed and built the whole pipeline.',
+    flow: ['Query', 'LLM filters', 'BM25 + dense', 'Rerank', 'LLM check', 'Results'],
     metrics: [
-      { value: '46%', label: 'lower median latency (5.4 s → 2.9 s), 40 live queries' },
-      { value: '23 → 18', label: 'wrong results in the top 10, with the LLM relevance check on' },
-      { value: '95%', label: 'relevant results vs 78% for Solr, 7 categories, check on' },
+      { value: '46%', label: 'lower median latency (5.4 s → 2.9 s)' },
       { value: '36 / 36', label: 'query filters read correctly' },
     ],
     links: [],
@@ -133,15 +127,17 @@ export const caseStudies: CaseStudy[] = [
     title: 'Email-to-Report Generator',
     kind: 'LLM document automation',
     stack: ['Python', 'React', 'LLM APIs'],
-    problem: '[WRITE: the problem]',
-    built: '[WRITE: what you built]',
-    role: '[WRITE: your role]',
-    metrics: [{ value: '[ADD: metric]', label: '[ADD: what it measures]' }],
-    flow: ['Inbox', 'Parser', 'LLM', '.docx · .xlsx · .pptx'],
-    links: [
-      { label: 'GitHub', href: '' },
-      { label: 'Demo', href: '' },
+    problem:
+      'Turning long email threads into reports means reading every message, pulling out the facts, and retyping them into documents, spreadsheets and slides by hand.',
+    built:
+      'An email-to-report generator. A parser reads the email content and extracts its structure: senders, dates, key points, figures and action items. Prompt-engineered LLM steps turn that into clean sections, and the app writes them out as a Word report, an Excel sheet and a PowerPoint deck, all from a React front end.',
+    role: 'Solo project: I designed and built all of it.',
+    metrics: [
+      { value: '3 formats', label: 'Word, Excel and PowerPoint generated from one email' },
+      { value: 'End to end', label: 'parsing, structuring and formatting run without manual copying' },
     ],
+    flow: ['Inbox', 'Parser', 'LLM', '.docx · .xlsx · .pptx'],
+    links: [],
   },
   {
     id: 'support-desk',
@@ -157,10 +153,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Designed the multi-agent architecture and the RAG pipelines.',
     metrics: [],
     flow: ['Query', 'Classifier agent', 'Retriever', 'Resolver agent', 'Reply'],
-    links: [
-      { label: 'GitHub', href: '' },
-      { label: 'Demo', href: '' },
-    ],
+    links: [],
   },
 ];
 
@@ -254,38 +247,40 @@ export type JourneyEntry = {
   writing?: string;
 };
 
+// Roles and bullets follow Atharva's resume (Nov 2026).
 export const journey: JourneyEntry[] = [
   {
-    when: 'Mar – Nov 2025',
-    title: 'Co-founder & DevRel',
-    org: 'WeConn',
+    when: 'Oct 2026 – Present',
+    title: 'AI Agent Intern',
+    org: 'Quensulting AI',
     points: [
-      'Co-founded a developer community for collaborating on emerging tech.',
-      'Ran workshops and discussion sessions on GenAI and Web3.',
+      'Building LLM agents and retrieval pipelines for production AI features, from query understanding to ranking.',
+      'Evaluating agent and search quality with LLM-as-judge evals and latency benchmarks before rollout.',
     ],
-    writing: '[WRITE: writing you did: event announcements, session material, posts]',
   },
   {
     when: 'May – Jun 2025',
     title: 'GenAI Intern',
     org: 'Tata Communications',
     points: [
-      'Implemented GenAI use cases for intent classification.',
-      'Automated workflows that triage large-scale text data.',
+      'Built LLM-based intent classification for free-text data, mapping incoming text to predefined intent categories to replace manual tagging.',
+      'Automated end-to-end processing and categorization workflows for large-scale text data, removing manual triage steps.',
+      'Evaluated and refined GenAI approaches with cross-functional engineering teams ahead of rollout.',
     ],
   },
   {
-    when: '[ADD: dates]',
-    title: 'DevRel',
-    org: 'ActualOne · Web3 events company',
-    points: ['[WRITE: what you did in this role]'],
-    writing: '[WRITE: writing you did: event announcements, session material, posts]',
+    when: 'Mar – Nov 2025',
+    title: 'Co-founder & DevRel',
+    org: 'WeConn',
+    points: [
+      'Co-founded a developer community and ran hands-on workshops on GenAI and Web3, connecting students with industry practitioners.',
+    ],
   },
   {
     when: '2023 – 2027',
     title: 'B.Tech, Computer Science',
     org: 'MIT ADT University · CGPA 8.13',
-    points: ['DSA, DBMS, OS, networks, ML and network security.'],
+    points: ['Data structures & algorithms, DBMS, operating systems, computer networks and machine learning.'],
   },
 ];
 
@@ -294,11 +289,37 @@ export const wins = [
   { event: 'Smart India Hackathon', result: 'Led teams to Round 2, twice' },
 ];
 
-export const certifications = [
-  'Programming in Python · Meta',
-  'Python for Data Science · Reliance',
-  'Data Modeling in Power BI · Microsoft',
-  'Networking, OS & Cybersecurity basics · Cisco',
+export type Certification = { name: string; issuer: string; issued: string; credentialId?: string };
+
+// From LinkedIn > Licenses & certifications (28 Nov 2026), newest first.
+export const certificationsUrl = 'https://www.linkedin.com/in/atharva-gaikwad-72ba25295/details/certifications/';
+
+export const certifications: Certification[] = [
+  {
+    name: 'Introduction to Artificial Intelligence (AI)',
+    issuer: 'IBM',
+    issued: 'Sep 2026',
+    credentialId: 'BAX3W756810B',
+  },
+  {
+    name: 'Data Visualization with R',
+    issuer: 'Cognitive Class',
+    issued: 'May 2026',
+    credentialId: '1632c301dc514f4dad66ab2350eebf62',
+  },
+  { name: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', issued: 'Apr 2026' },
+  { name: 'AWS Academy Graduate: Cloud Foundations', issuer: 'Amazon Web Services (AWS)', issued: 'Apr 2026' },
+  {
+    name: 'Introduction Course to Autoencoders, VAEs, and GANs',
+    issuer: 'Simplilearn',
+    issued: 'Apr 2026',
+    credentialId: 'FL6CDESU6L59',
+  },
+  { name: 'Data Modeling in Power BI', issuer: 'Microsoft', issued: 'Apr 2026', credentialId: 'BHNZ3ESRBGFR' },
+  { name: 'Introduction to Tableau', issuer: 'Tableau', issued: 'Oct 2025', credentialId: 'WSPLAV2V0G5Q' },
+  { name: 'Operating Systems Basics', issuer: 'Cisco Networking Academy', issued: 'Feb 2025' },
+  { name: 'Networking Basics', issuer: 'Cisco Networking Academy', issued: 'Feb 2025' },
+  { name: 'Programming in Python', issuer: 'Meta', issued: 'Feb 2025', credentialId: 'JVRTCFDGY8I6' },
 ];
 
 export const clubs = ['Mirage AR/VR Club, technical team', 'AWS Cloud Club, member'];

@@ -11,6 +11,7 @@ import { lazy, Suspense } from "react";
 
 // The Markdown renderer only loads when a docs page is opened
 const DocPage = lazy(() => import("./pages/DocPage"));
+const ResumePage = lazy(() => import("./pages/ResumePage"));
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/writing" element={<Writing />} />
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/resume" element={<Suspense fallback={null}><ResumePage /></Suspense>} />
           <Route path="/docs" element={<Suspense fallback={null}><DocPage /></Suspense>} />
           <Route path="/docs/:slug" element={<Suspense fallback={null}><DocPage /></Suspense>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

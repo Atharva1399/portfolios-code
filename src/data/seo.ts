@@ -18,6 +18,10 @@ export const pageMeta: Record<string, PageMeta> = {
     title: 'Writing | Atharva Gaikwad',
     description: 'Articles, research and documentation samples by Atharva Gaikwad on GenAI, retrieval and voice AI.',
   },
+  '/resume': {
+    title: 'Resume | Atharva Gaikwad',
+    description: 'Resume of Atharva Gaikwad: AI engineer building LLM agents, retrieval pipelines and voice AI.',
+  },
   '/projects': {
     title: 'Projects | Atharva Gaikwad',
     description:

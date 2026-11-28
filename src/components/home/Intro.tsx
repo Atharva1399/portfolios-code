@@ -1,7 +1,6 @@
 import { Github, Linkedin, Mail, PenLine } from 'lucide-react';
 import Portrait from '@/components/home/Portrait';
 import { profile } from '@/data/portfolio';
-import { Copy } from '@/lib/placeholder';
 import { cn } from '@/lib/utils';
 
 const links = [
@@ -28,13 +27,10 @@ const Intro = () => (
 
         <div className="mt-6 max-w-[58ch] space-y-4 leading-relaxed text-ink">
           <p>
-            <Copy value="[WRITE: your intro, presenting you as an engineer who writes about and builds GenAI systems]" />
-          </p>
-          <p className="text-ink-soft">
-            I'm a final-year computer science student who builds with Generative AI: RAG pipelines, multi-agent
-            architectures and the full-stack apps around them. At Tata Communications I shipped GenAI automation for
-            intent classification and text triage. I also write about AI and blockchain on Medium, and I like getting
-            developers in a room together.
+            I'm an AI Agent Intern at Quensulting AI and a final-year computer science student who builds with
+            Generative AI: RAG pipelines, multi-agent architectures and the full-stack apps around them. At Tata
+            Communications I shipped GenAI automation for intent classification and text triage. I also write about AI
+            and blockchain on Medium, and I like getting developers in a room together.
           </p>
         </div>
 

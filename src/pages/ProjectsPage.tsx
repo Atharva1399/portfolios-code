@@ -125,9 +125,6 @@ const ProjectsPage = () => {
           <h1 className="font-display text-[2.1rem] font-black uppercase leading-[0.95] text-ink [font-stretch:125%] sm:text-[2.5rem]">
             Projects
           </h1>
-          <p className="mt-5 max-w-[58ch] leading-relaxed text-ink">
-            <Copy value="[WRITE: one or two sentences introducing these case studies]" />
-          </p>
           <nav aria-label="Case studies" className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-type text-xs">
             {caseStudies.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="text-ink-soft transition-colors hover:text-blue">

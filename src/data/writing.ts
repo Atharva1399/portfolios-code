@@ -85,7 +85,7 @@ export const latestArticles = (count: number) =>
     .slice(0, count);
 
 export const research = {
-  title: '[WRITE: paper title]',
+  title: 'Consent-Bound Voice Cloning with Revocable Signed Provenance for Indian-Language Telephony Agents',
   venue: 'IEEE format · co-authored',
   topic: 'Auralis voice-consent safeguard',
   abstract: '[WRITE: abstract, 150–250 words]',

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { ScrambleText } from '@/components/ui/motion-scramble-text';
 
 /** A quiet homepage section: a typewriter "/ label", an optional "View all", then its rows. */
 export const Section = ({
@@ -20,7 +21,7 @@ export const Section = ({
         <span aria-hidden className="text-blue">
           /{' '}
         </span>
-        {label}
+        <ScrambleText text={label} />
       </h2>
       {more &&
         (() => {
