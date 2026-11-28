@@ -86,13 +86,13 @@ export const latestArticles = (count: number) =>
 
 export const research = {
   title: '[WRITE: paper title]',
-  venue: 'IEEE format',
+  venue: 'IEEE format · co-authored',
   topic: 'Auralis voice-consent safeguard',
   abstract: '[WRITE: abstract, 150–250 words]',
   facts: [
-    { value: '2,080', label: 'speaker-verification trials' },
+    { value: '2,080', label: 'speaker-verification trials (synthetic voices)' },
     { value: '0.08%', label: 'equal error rate (EER)' },
-    { value: 'Bypassed', label: 'by cloned voices' },
+    { value: '5 of 6', label: 'cloned-voice clips accepted' },
   ],
   /** Public PDF or preprint link. The button stays hidden until it's set. */
   pdfUrl: '',

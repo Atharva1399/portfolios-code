@@ -21,7 +21,7 @@ export const pageMeta: Record<string, PageMeta> = {
   '/projects': {
     title: 'Projects | Atharva Gaikwad',
     description:
-      'Case studies: Auralis multilingual voice AI, LLM-assisted hybrid search, an email-to-report generator and an AI support desk.',
+      'Case studies: Roomtone AI paint palettes, the Vakya voice front desk, Auralis voice AI, LLM-assisted hybrid search, an email-to-report generator and an AI support desk.',
   },
 };
 

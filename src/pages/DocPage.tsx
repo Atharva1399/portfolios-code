@@ -97,7 +97,7 @@ const DocPage = () => {
           </aside>
 
           <article className="min-w-0 rounded-xl border border-border bg-white px-5 py-8 sm:px-10 sm:py-12">
-            <h1 className="font-display text-[clamp(2rem,4.2vw,3.25rem)] font-black uppercase leading-[0.95] [font-stretch:115%]">
+            <h1 className="font-display text-[1.6rem] font-black uppercase leading-[1.02] [font-stretch:115%] sm:text-[1.9rem]">
               {doc.title}
             </h1>
             <p className="type-label mt-3 text-blue">{doc.type} topic</p>

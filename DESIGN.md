@@ -147,6 +147,8 @@ components:
 
 ## Overview
 
+> **Minimal column (27 Nov 2026, Atharva's request, after himanshusangshetti.com):** the site was too wide and loud. Every page now sits in one 680px reading column (`.column`, 42.5rem) on grid paper, with small type and quiet `/ label` sections. The palette, Archivo + Courier Prime pairing, folder-tab navigation, placeholder slots and the taped hover-to-compile portrait stay. **Retired:** the full-viewport hero and cutout photo, tapes, the folder-tab binder, the spine shelf, award stickers, the clothesline, poster-scale headlines (7–10rem) and all scroll/pointer parallax. Where sections below describe those, they are history, not instructions.
+
 > **Palette change (Nov 2026, Atharva's request):** the full-bleed blue grounds were too bright. White and grid paper are now the main colour on every section, and binder blue is the accent: the active nav and binder tab, buttons, headings, keylines, metric values, the open skill spine, and two objects (the hero photo panel and the portrait tape). Where this file still describes a section as sitting on full-bleed blue, read it as white with blue keylines; the paragraphs below record the original binder world and its components.
 
 **Creative North Star: "The Blue Binder"**
@@ -204,6 +206,14 @@ One committed blue with its deep and washed shades, white, cool paper, and navy 
 - **Label** (400, 0.875rem, 0.02em): Courier Prime for every tab, chip, date, field key, caption and meta line. Sentence case, never uppercase.
 - **Tape** (800, width 125, 0.875 to 1rem): uppercase marquee words on tape strips.
 
+### Minimal ramp (current, all pages)
+- **Page title** (Archivo 900, width 125, uppercase, 2.1rem → 2.5rem from 640px, 0.95): the name on the homepage, "Writing", "Projects". Docs titles 1.6rem → 1.9rem at width 115. The 404 title 2.5rem.
+- **Case-study title** (Archivo 900, width 120, uppercase, 1.5rem, navy ink).
+- **Section label** (Courier Prime 0.875rem, slate ink, a blue "/" before it, lowercase: "/ writing", "/ projects"); "View all" links in Courier 0.75rem.
+- **Row title** (Archivo 500, 1rem, navy ink; blue on hover); **row sub** (0.875rem, slate ink); **row meta** (Courier 0.75rem, tabular figures).
+- **Body** (Archivo 400, 1rem, 1.625 line height) held to 58ch in intros and 68ch in docs; docs h2 1.3rem/800, h3 1.08rem/800.
+- **Small UI** (0.95rem inputs, 0.7rem graph month labels).
+
 ### Reading ramp (Writing, Docs, Projects pages)
 Long-form pages trade the poster scale for comfortable reading, set in `.doc-prose`:
 - **Measure:** text columns are held to 68ch.
@@ -219,6 +229,8 @@ Long-form pages trade the poster scale for comfortable reading, set in `.doc-pro
 **The Wide Means Wide Rule.** Display type always uses the variable width axis at 110 to 125. A normal-width heavy weight is not the display face.
 
 ## Layout
+
+**Current layout (Nov 2026):** one centred column, 42.5rem wide with 1.25rem gutters, on every page except docs (which keep their three-column sidebar layout). The header's folder tabs and the footer align to the same column. Sections are separated by a 1px rule and 40px of space, never by colour bands. Lists are rows (title left, meta right; meta drops under the title on phones), not cards.
 
 Full-bleed bands alternate between blue and grid paper; content sits in a centred container of 1300px (1400px for the nav and hero, 1200px for About) with side gutters of 16px, 24px from small screens and 40px from large. Sections breathe at 80px vertical padding, 112px from medium screens. The grid paper's 28px cell is the ambient rhythm.
 
@@ -320,6 +332,7 @@ The halftone-blue head crop of the same photo (`public/favicon.ico` with 16/32/4
 - **Do** give every element a response: hover, press, drag or focus. Parallax is layered by depth: section headings drift sideways, loose objects (portrait print, stickers, hero photo and tag) drift vertically, and the hero photo leans toward the cursor.
 
 ### Don't:
+- **Don't** go wider than the 680px column or bigger than 2.5rem for page titles; loudness comes from nowhere now.
 - **Don't** fill whole sections with binder blue; it reads as too bright. Keep blue fills to small objects.
 - **Don't** use glass, backdrop blur, glow, or colour gradients; the grid-paper rules and hard-stop lanyard stripes are the only gradient-built textures.
 - **Don't** introduce a second accent hue; vary with blue-deep and blue-wash instead.

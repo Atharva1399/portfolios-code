@@ -83,6 +83,13 @@
 }
 
 @layer components {
+  /* The single reading column every page sits in */
+  .column {
+    max-width: 42.5rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
   /* Grid paper: faint blue rules every 28px */
   .grid-paper {
     background-color: hsl(var(--paper));
@@ -123,7 +130,7 @@
 @layer components {
   .doc-prose {
     max-width: 68ch;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.7;
     color: hsl(var(--ink));
   }
@@ -133,15 +140,15 @@
   .doc-prose h2 {
     margin-top: 2.6em;
     font-family: Archivo, system-ui, sans-serif;
-    font-size: 1.65rem;
-    font-weight: 900;
-    font-stretch: 112%;
-    line-height: 1.15;
+    font-size: 1.3rem;
+    font-weight: 800;
+    font-stretch: 108%;
+    line-height: 1.2;
     color: hsl(var(--blue));
   }
   .doc-prose h3 {
     margin-top: 2em;
-    font-size: 1.2rem;
+    font-size: 1.08rem;
     font-weight: 800;
     line-height: 1.3;
   }

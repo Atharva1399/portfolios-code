@@ -18,7 +18,7 @@ const ScrollManager = () => {
 };
 
 const SiteLayout = ({ children }: { children: ReactNode }) => (
-  <div className="min-h-screen">
+  <div className="grid-paper min-h-screen">
     <ScrollManager />
     <Navbar />
     <main id="main" tabIndex={-1} className="outline-none">

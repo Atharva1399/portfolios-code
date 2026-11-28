@@ -31,13 +31,15 @@ const Navbar = () => {
   useEffect(() => {
     if (!onHome) return;
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id === 'top' ? '' : e.target.id)),
+      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    ['top', 'about', 'writing-strip', 'work', 'stack', 'experience', 'contact'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    ['about', 'writing', 'projects', 'github', 'experience', 'research', 'stack', 'recognition', 'contact'].forEach(
+      (id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      },
+    );
     return () => observer.disconnect();
   }, [onHome]);
 
@@ -75,10 +77,10 @@ const Navbar = () => {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-14 max-w-[1400px] items-end justify-between gap-4 px-4 sm:px-6 lg:px-10">
+      <div className="column flex h-12 items-end justify-between gap-4">
         <Link
           to="/"
-          className="mb-3 shrink-0 font-display text-lg font-black uppercase leading-none text-blue [font-stretch:125%]"
+          className="mb-2.5 shrink-0 font-display text-base font-black uppercase leading-none text-blue [font-stretch:125%]"
         >
           <span aria-hidden>AG</span>
           <span className="sr-only">Atharva Gaikwad, home</span>
@@ -98,7 +100,7 @@ const Navbar = () => {
                     data-tab={t.label}
                     aria-current={active ? (t.page ? 'page' : 'true') : undefined}
                     className={cn(
-                      'folder-tab block whitespace-nowrap px-2.5 pb-2 pt-2.5 font-type text-xs transition-[background-color,color,padding] duration-200 sm:px-4 sm:text-sm lg:px-5',
+                      'folder-tab block whitespace-nowrap px-2.5 pb-1.5 pt-2 font-type text-xs transition-[background-color,color,padding] duration-200 sm:px-3',
                       active
                         ? 'bg-blue pt-3 text-white'
                         : 'bg-blue-soft/70 text-ink hover:bg-blue-soft hover:text-blue-deep',

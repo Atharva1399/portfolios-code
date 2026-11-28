@@ -262,11 +262,6 @@
         "name": "reduced-motion",
         "value": "durations 0.01ms; smooth scroll off",
         "purpose": "Global prefers-reduced-motion override."
-      },
-      {
-        "name": "parallax-heading",
-        "value": "useParallax: ±50–70px x across a section's pass, scaled by viewport/1024, spring stiffness 120 damping 30",
-        "purpose": "Section headings drift sideways as they cross the viewport."
       }
     ],
     "breakpoints": [
@@ -420,6 +415,7 @@
       }
     ],
     "dos": [
+      "Do keep every page in the single 680px column, with \"/ label\" sections and compact rows.",
       "Do keep every section on white or grid paper and use binder blue as an accent: active states, primary buttons, headings, keylines and metric values.",
       "Do keep writing, docs and case-study pages calm: no parallax or drag, only hover and focus responses, and text held to 68ch.",
       "**Do** alternate full-bleed binder blue and grid paper sections, and invert text and outline colour with the ground.",
@@ -431,6 +427,7 @@
       "Do give every element a response: hover, press, drag or focus. Parallax is layered by depth: section headings drift sideways, loose objects (badge, stickers, hero photo and tag) drift vertically, and the hero photo leans toward the cursor."
     ],
     "donts": [
+      "Don't bring back poster-scale headlines, tapes, the binder, spine shelf, stickers or parallax.",
       "Don't fill whole sections with binder blue; it reads as too bright. Keep blue fills to small objects.",
       "**Don't** use glass, backdrop blur, glow, or colour gradients; the grid-paper rules and hard-stop lanyard stripes are the only gradient-built textures.",
       "**Don't** introduce a second accent hue; vary with blue-deep and blue-wash instead.",

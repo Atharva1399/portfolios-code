@@ -1,11 +1,7 @@
 import SiteLayout from '@/components/layout/SiteLayout';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import SelectedWriting from '@/components/SelectedWriting';
-import Projects from '@/components/Projects';
+import Intro from '@/components/home/Intro';
 import GithubActivity from '@/components/GithubActivity';
-import Skills from '@/components/Skills';
-import Journey from '@/components/Journey';
+import { Experience, Projects, Recognition, ResearchAndDocs, Stack, Writing } from '@/components/home/Sections';
 import Contact from '@/components/Contact';
 import { pageMeta } from '@/data/seo';
 import { useSeo } from '@/hooks/use-seo';
@@ -14,14 +10,17 @@ const Index = () => {
   useSeo(pageMeta['/'], '/');
   return (
     <SiteLayout>
-      <Hero />
-      <About />
-      <SelectedWriting />
-      <Projects />
-      <GithubActivity />
-      <Skills />
-      <Journey />
-      <Contact />
+      <div className="column pb-16">
+        <Intro />
+        <Writing />
+        <Projects />
+        <GithubActivity />
+        <Experience />
+        <ResearchAndDocs />
+        <Stack />
+        <Recognition />
+        <Contact />
+      </div>
     </SiteLayout>
   );
 };
