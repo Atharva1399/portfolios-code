@@ -6,6 +6,7 @@ import { caseStudies, moreProjects, type CaseLink, type CaseStudy } from '@/data
 import { pageMeta } from '@/data/seo';
 import { Copy, isPlaceholder, Slot } from '@/lib/placeholder';
 import { useSeo } from '@/hooks/use-seo';
+import { ScrambleText } from '@/components/ui/motion-scramble-text';
 
 const LinkItem = ({ link }: { link: CaseLink }) => {
   if (!link.href) return <Slot>[ADD: {link.label} link]</Slot>;
@@ -63,9 +64,9 @@ const CaseStudyArticle = ({ study }: { study: CaseStudy }) => (
       <div className="min-w-0">
         <h2
           id={`${study.id}-title`}
-          className="font-display text-[1.5rem] font-black uppercase leading-none text-ink [font-stretch:120%]"
+          className="font-display text-[2rem] uppercase leading-none text-ink"
         >
-          {study.title}
+          <ScrambleText text={study.title} duration={700} />
         </h2>
         <p className="mt-2 text-ink-soft">{study.kind}</p>
         <ul aria-label="Stack" className="mt-3 flex flex-wrap gap-1.5">
@@ -122,8 +123,8 @@ const ProjectsPage = () => {
     <SiteLayout>
       <div className="column pb-16">
         <header className="pb-8 pt-28 sm:pt-32">
-          <h1 className="font-display text-[2.1rem] font-black uppercase leading-[0.95] text-ink [font-stretch:125%] sm:text-[2.5rem]">
-            Projects
+          <h1 className="font-display text-[2.9rem] uppercase leading-[0.9] text-ink sm:text-[3.5rem]">
+            <ScrambleText text="Projects" duration={800} />
           </h1>
           <nav aria-label="Case studies" className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-type text-xs">
             {caseStudies.map((s) => (

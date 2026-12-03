@@ -5,6 +5,7 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import SiteLayout from '@/components/layout/SiteLayout';
 import { pageMeta } from '@/data/seo';
 import { useSeo } from '@/hooks/use-seo';
+import { ScrambleText } from '@/components/ui/motion-scramble-text';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -65,8 +66,8 @@ const ResumePage = () => {
     <SiteLayout>
       <div className="column pb-16">
         <header className="flex flex-wrap items-end justify-between gap-4 pb-8 pt-28 sm:pt-32">
-          <h1 className="font-display text-[2.1rem] font-black uppercase leading-[0.95] text-ink [font-stretch:125%] sm:text-[2.5rem]">
-            Resume
+          <h1 className="font-display text-[2.9rem] uppercase leading-[0.9] text-ink sm:text-[3.5rem]">
+            <ScrambleText text="Resume" duration={800} />
           </h1>
           <div className="flex gap-2">
             <a

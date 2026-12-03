@@ -100,11 +100,15 @@
   }
 
   /* Expanded black display cut */
+  /* Pixel headings (VT323): one weight only, so never let the browser fake bold */
+  .font-display {
+    font-synthesis: none;
+    font-weight: 400;
+  }
+
   .display {
     @apply font-display;
-    font-stretch: 125%;
-    font-weight: 900;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     line-height: 0.88;
     text-transform: uppercase;
   }
@@ -121,8 +125,6 @@
 
   .tape {
     @apply font-display uppercase;
-    font-stretch: 125%;
-    font-weight: 800;
   }
 }
 
@@ -139,11 +141,11 @@
   }
   .doc-prose h2 {
     margin-top: 2.6em;
-    font-family: Archivo, system-ui, sans-serif;
-    font-size: 1.3rem;
-    font-weight: 800;
-    font-stretch: 108%;
-    line-height: 1.2;
+    font-family: VT323, ui-monospace, monospace;
+    font-size: 1.9rem;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1;
     color: hsl(var(--blue));
   }
   .doc-prose h3 {

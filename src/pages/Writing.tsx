@@ -7,6 +7,7 @@ import { profile } from '@/data/portfolio';
 import { pageMeta } from '@/data/seo';
 import { Copy } from '@/lib/placeholder';
 import { useSeo } from '@/hooks/use-seo';
+import { ScrambleText } from '@/components/ui/motion-scramble-text';
 
 const Writing = () => {
   useSeo(pageMeta['/writing'], '/writing');
@@ -15,8 +16,8 @@ const Writing = () => {
     <SiteLayout>
       <div className="column pb-16">
         <header className="pb-10 pt-28 sm:pt-32">
-          <h1 className="font-display text-[2.1rem] font-black uppercase leading-[0.95] text-ink [font-stretch:125%] sm:text-[2.5rem]">
-            Writing
+          <h1 className="font-display text-[2.9rem] uppercase leading-[0.9] text-ink sm:text-[3.5rem]">
+            <ScrambleText text="Writing" duration={800} />
           </h1>
         </header>
 
@@ -40,8 +41,8 @@ const Writing = () => {
 
         <Section id="research" label="research">
           <article>
-            <h2 className="text-lg font-semibold leading-snug text-ink">
-              <Copy value={research.title} />
+            <h2 className="font-display text-[1.75rem] leading-[1.05] text-ink">
+              <ScrambleText text={research.title} duration={900} />
             </h2>
             <p className="mt-1 font-type text-xs text-blue">
               {research.venue} · {research.topic}

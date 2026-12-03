@@ -3,6 +3,7 @@ import { Check, Copy, Github, Linkedin, Mail, PenLine } from 'lucide-react';
 import Portrait from '@/components/home/Portrait';
 import { profile } from '@/data/portfolio';
 import { cn } from '@/lib/utils';
+import { ScrambleText } from '@/components/ui/motion-scramble-text';
 
 const links = [
   { label: 'Email', href: `mailto:${profile.email}`, icon: Mail },
@@ -47,9 +48,10 @@ const Intro = () => (
       <div className="min-w-0 flex-1">
         <h1
           id="intro-name"
-          className="font-display text-[2.1rem] font-black uppercase leading-[0.95] text-ink [font-stretch:125%] sm:text-[2.5rem]"
+          className="font-display text-[2.9rem] uppercase leading-[0.9] text-ink sm:text-[3.5rem]"
         >
-          Atharva <span className="text-blue">Gaikwad</span>
+          <ScrambleText text="Atharva" duration={800} />{' '}
+          <ScrambleText text="Gaikwad" duration={800} className="text-blue" />
         </h1>
         <p className="type-label mt-3 text-blue">
           Engineer who writes about and builds GenAI systems · {profile.location}

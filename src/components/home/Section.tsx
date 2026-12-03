@@ -142,7 +142,7 @@ export const LogoTile = ({ src, name }: { src?: string; name: string }) => (
     {src ? (
       <img src={src} alt="" loading="lazy" className="h-6 w-6 object-contain" />
     ) : (
-      <span className="font-display text-sm font-black uppercase text-blue [font-stretch:125%]">{name[0]}</span>
+      <span className="font-display text-xl uppercase leading-none text-blue">{name[0]}</span>
     )}
   </span>
 );

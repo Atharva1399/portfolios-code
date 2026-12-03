@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
-// ASCII only: every glyph exists in Courier Prime, so the label never changes width while it scrambles.
+// ASCII only: every glyph exists in Courier Prime and VT323 (both monospaced), so text never changes width while it scrambles.
 const CHARS = '!@#$%^&*()_+-=[]{}|;:,.<>?/~';
 
 const randomChar = () => CHARS[Math.floor(Math.random() * CHARS.length)];
@@ -24,7 +24,7 @@ type ScrambleTextProps = {
 };
 
 /**
- * Text that decodes itself from random symbols: once when it first scrolls into view,
+ * Text (labels and headings) that decodes itself from random symbols: once when it first scrolls into view,
  * and again on hover. Screen readers always get the real text; reduced motion shows it still.
  */
 export function ScrambleText({ text, className, duration = 600 }: ScrambleTextProps) {
@@ -66,7 +66,7 @@ export function ScrambleText({ text, className, duration = 600 }: ScrambleTextPr
   useEffect(() => setDisplay(text), [text]);
 
   return (
-    <span ref={ref} onMouseEnter={run} className={cn('inline-block whitespace-pre', className)}>
+    <span ref={ref} onMouseEnter={run} className={cn('whitespace-pre-wrap', className)}>
       <span aria-hidden>{display}</span>
       <span className="sr-only">{text}</span>
     </span>

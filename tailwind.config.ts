@@ -104,7 +104,7 @@ export default {
 				'scroll-right': 'scroll-right 40s linear infinite',
 			},
 			fontFamily: {
-				display: ['Archivo', 'Arial Narrow', 'sans-serif'],
+				display: ['VT323', 'ui-monospace', 'monospace'],
 				body: ['Archivo', 'system-ui', 'sans-serif'],
 				sans: ['Archivo', 'system-ui', 'sans-serif'],
 				type: ['"Courier Prime"', 'Courier New', 'monospace']

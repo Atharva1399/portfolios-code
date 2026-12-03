@@ -58,7 +58,7 @@ const Navbar = () => {
         : onHome && section === t.section;
 
   const monogram = (
-    <Link to="/" className="font-display text-base font-black uppercase leading-none text-blue [font-stretch:125%]">
+    <Link to="/" className="font-display text-2xl uppercase leading-none text-blue">
       <span aria-hidden>AG</span>
       <span className="sr-only">Atharva Gaikwad, home</span>
     </Link>
